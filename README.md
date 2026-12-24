@@ -126,7 +126,6 @@ Arabic also includes right-to-left (RTL) interface support.
 
 ### Artificial Intelligence
 - Google Gemini API
-- Gemini 2.5 Flash
 - AI-powered natural-language interaction
 - AI-assisted booking and operational insights
 
