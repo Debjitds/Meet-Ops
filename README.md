@@ -1,91 +1,413 @@
-# Welcome to Your Miaoda Project
+# MeetOps — AI-Powered Meeting Room & Resource Management
 
-## Project Info
+**Smarter Meetings. Intelligent Booking.**
 
-## Project Directory
+MeetOps is an AI-powered meeting room booking and resource management SaaS platform designed to simplify workplace scheduling through natural-language AI interaction, real-time availability tracking, intelligent conflict detection, and automated booking workflows.
 
+Instead of manually navigating calendars and booking forms, users can describe their meeting requirements in natural language. The integrated AI assistant understands their requests, retrieves live resource information, identifies suitable rooms, and executes booking operations after user confirmation.
+
+**Live Demo:** https://meeetops.vercel.app
+
+**GitHub Repository:** https://github.com/Debjitds/Meet-Ops
+
+**Hackathon:** SLAY HACKS 2026
+
+---
+
+## 1. The Problem
+
+Organizations frequently struggle with managing shared meeting rooms and resources.
+
+Traditional booking processes often involve manual coordination, spreadsheets, scattered calendars, and approval workflows. These approaches can lead to:
+
+- Double bookings and scheduling conflicts.
+- Time-consuming room searches.
+- Poor visibility into resource availability.
+- Inefficient resource utilization.
+- Delays in booking approvals.
+- Difficulty managing multiple rooms and organizational resources.
+
+MeetOps addresses these problems by bringing resource management, intelligent scheduling, and AI-powered booking assistance into one centralized platform.
+
+## 2. Key Features
+
+### AI-Powered Booking Assistant
+
+MeetOps integrates Google Gemini models through Supabase Edge Functions to provide a conversational booking experience.
+
+Users can describe their requirements naturally, for example:
+
+> Find a meeting room for 6 people tomorrow between 2 PM and 3 PM.
+
+The AI assistant can:
+
+- Understand natural-language booking requests.
+- Retrieve live room and booking information.
+- Check room availability.
+- Identify suitable resources based on capacity and availability.
+- Propose booking details and request user confirmation.
+- Create confirmed bookings directly through the backend.
+- Retrieve information about the user's bookings.
+- Cancel the user's own bookings.
+- Generate meeting agendas through conversational interaction.
+
+### Intelligent Booking Management
+
+- Single-day and multi-day booking support.
+- Real-time availability and conflict checking.
+- Detection of overlapping booking requests.
+- Alternative room suggestions when conflicts occur.
+- Booking status and lifecycle tracking.
+- Approval, rejection, and cancellation workflows.
+- Booking history and PDF export.
+
+### Role-Based Access Control
+
+MeetOps supports three user roles:
+
+| Role | Responsibilities |
+|---|---|
+| User | Browse resources, create bookings, manage personal bookings. |
+| Manager | Review booking requests and approve, reject, or manage bookings. |
+| Admin | Manage resources, users, roles, and organizational booking operations. |
+
+### AI-Powered Operational Intelligence
+
+Additional AI functionality includes:
+
+- **Meeting Agenda Generation:** Generate structured meeting agendas containing objectives, discussion points, time-boxed items, and action items.
+- **Conflict Explanations:** Understand why a booking request conflicts with existing bookings.
+- **Alternative Room Suggestions:** Discover other suitable rooms when the requested resource is unavailable.
+- **Admin Insights:** Generate AI-powered summaries of booking activity and resource utilization.
+
+### Real-Time Calendar & Notifications
+
+- Shared organizational booking calendar.
+- Month, week, day, and agenda views.
+- Live updates using Supabase Realtime.
+- Booking lifecycle notifications.
+- Notification read/unread tracking.
+
+### Multilingual Experience
+
+MeetOps supports 10 languages:
+
+- English
+- Bengali
+- Hindi
+- Tamil
+- Spanish
+- French
+- Arabic
+- Chinese
+- Japanese
+- German
+
+Arabic also includes right-to-left (RTL) interface support.
+
+## 3. Technology Stack
+
+### Frontend
+- React 18
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Radix UI
+- React Router
+
+### Backend & Database
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Supabase Row-Level Security (RLS)
+- Supabase Edge Functions
+- Supabase Realtime
+
+### Artificial Intelligence
+- Google Gemini API
+- Gemini 2.5 Flash
+- AI-powered natural-language interaction
+- AI-assisted booking and operational insights
+
+### Additional Libraries
+- react-big-calendar
+- date-fns
+- jsPDF
+- jsPDF AutoTable
+- Lucide React
+- Sonner
+
+### Deployment
+- Vercel
+
+## 4. System Architecture
+
+MeetOps uses a frontend-backend architecture with Supabase providing authentication, database operations, real-time functionality, and server-side AI integrations.
+
+```text
+                    MeetOps
+                       |
+             React + TypeScript
+                       |
+          ---------------------------
+          |            |            |
+       Dashboard    Booking       Calendar
+          |         Interface        |
+          |            |             |
+          ------ Supabase -----------
+                       |
+          ---------------------------
+          |            |            |
+        Auth       PostgreSQL    Realtime
+                       |
+                Supabase Edge
+                  Functions
+                       |
+                Google Gemini
+                       |
+             AI-Assisted Operations
 ```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
+
+The AI assistant communicates with backend Edge Functions, which retrieve relevant live application data and execute supported booking operations.
+
+## 5. Installation & Local Development
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js 20 or later.
+- npm 10 or later.
+- Git.
+- A Supabase project.
+- A Google Gemini API key.
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Debjitds/Meet-Ops.git
 ```
 
-## Tech Stack
+### Step 2: Navigate into the project
 
-Vite, TypeScript, React, Supabase
-
-## Development Guidelines
-
-### How to edit code locally?
-
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
-
-### Environment Requirements
-
+```bash
+cd Meet-Ops
 ```
-# Node.js ≥ 20
-# npm ≥ 10
+
+### Step 3: Install dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Configure environment variables
+
+Create a `.env` file in the project root.
+
+Configure the Supabase project URL and public anonymous key using the exact environment variable names expected by:
+
+```text
+src/db/supabase.ts
+```
+
+Example values:
+
+```env
+YOUR_SUPABASE_URL_VARIABLE=your_supabase_project_url
+YOUR_SUPABASE_ANON_KEY_VARIABLE=your_supabase_anon_key
+```
+
+Replace the example variable names with those actually used by the application.
+
+**Security note:** Never expose your Supabase service-role key or Gemini API key in frontend environment variables or commit secrets to GitHub.
+
+### Step 5: Configure Supabase
+
+Apply the database migrations located in:
+
+```text
+supabase/migrations/
+```
+
+Apply migrations `00001` through `00011` in their intended order.
+
+Configure the Gemini API key as a secure Supabase Edge Function secret, using the secret name expected by the function code.
+
+### Step 6: Deploy the Edge Functions
+
+The following Edge Functions are required for the corresponding application features:
+
+```text
+chat-assistant
+create-multi-day-booking
+generate-agenda
+generate-conflict-explanation
+generate-admin-insights
+update-booking-statuses
+```
+
+Deploy them to your Supabase project using the Supabase CLI.
+
 Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
+
+```bash
+supabase functions deploy chat-assistant
 ```
 
-### Installing Node.js on Windows
+Repeat for the other required functions.
 
-```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+The `translate-text` function is an optional, on-demand translation utility.
 
-### Installing Node.js on macOS
+### Step 7: Start the development server
 
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
+```bash
+npm run dev
 ```
 
-### After installation, follow these steps:
+Open the local URL displayed in your terminal.
 
-```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
+### Step 8: Build for production
+
+```bash
+npm run build
 ```
 
-### How to develop backend services?
+Check `package.json` for the available scripts and use the configured commands if they differ.
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
+## 6. Booking Workflow
 
-## Learn More
+MeetOps supports both traditional booking and AI-assisted booking.
 
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+### Traditional Booking
+
+```text
+Select Resource
+       |
+Select Date & Time
+       |
+Enter Meeting Details
+       |
+Check Availability
+       |
+Submit Booking
+       |
+Pending Approval
+       |
+Manager/Admin Review
+       |
+Approved / Rejected
+```
+
+### AI-Assisted Booking
+
+```text
+Natural Language Request
+          |
+    Gemini AI Assistant
+          |
+  Retrieve Live Room Data
+          |
+   Check Availability
+          |
+    Propose Booking
+          |
+ User Confirmation (Yes)
+          |
+   Execute Booking
+          |
+   Approved Booking
+```
+
+**Note:** Bookings created through the traditional booking form start as pending. AI-assisted bookings are automatically approved after the user confirms the proposed booking. These are separate workflows in the current implementation.
+
+## 7. Project Structure
+
+```text
+Meet-Ops/
+|
+├── public/
+|   └── images/
+|
+├── src/
+|   ├── components/
+|   |   ├── ai/
+|   |   ├── layouts/
+|   |   ├── language/
+|   |   └── ui/
+|   |
+|   ├── contexts/
+|   ├── i18n/
+|   ├── hooks/
+|   ├── lib/
+|   ├── db/
+|   ├── pages/
+|   └── types/
+|
+├── supabase/
+|   ├── migrations/
+|   └── functions/
+|
+├── package.json
+├── vite.config.ts
+├── vercel.json
+└── README.md
+```
+
+## 8. Security & Reliability
+
+MeetOps uses Supabase to provide authentication, PostgreSQL data management, and Row-Level Security.
+
+Important security considerations include:
+
+- Role-aware application access.
+- Protected application routes.
+- Supabase Row-Level Security policies.
+- Server-side validation through Edge Functions.
+- Booking ownership checks for cancellation operations.
+- Validation of booking conflicts before submission.
+- Protection of API credentials through secure backend configuration.
+
+## 9. Current Limitations
+
+The current release focuses on core meeting-room and resource-booking operations.
+
+The following capabilities are not implemented in this release:
+
+- Google Calendar and Outlook integration.
+- Recurring bookings.
+- Email and push notifications.
+- Payment and billing functionality.
+- Native mobile applications.
+- Advanced predictive resource analytics.
+- Booking modification/rescheduling of existing bookings.
+- Persistent AI chat history across sessions.
+- Resource availability-hours enforcement through the booking flow.
+
+These areas can be considered for future development.
+
+## 10. Future Improvements
+
+Potential future enhancements include:
+
+- Google Calendar and Microsoft Outlook integration.
+- Recurring meeting scheduling.
+- Advanced resource utilization analytics.
+- More sophisticated AI scheduling recommendations.
+- Persistent conversational booking history.
+- Automated reminders and external notifications.
+- Advanced organizational scheduling policies.
+
+## 11. Hackathon Submission
+
+**SLAY HACKS 2026**
+
+MeetOps is submitted as an AI-focused software project demonstrating how natural-language AI interaction can improve everyday organizational resource management.
+
+The project combines real-time application data, intelligent scheduling, and AI-assisted booking execution to make workplace meeting coordination more efficient.
+
+---
+
+**MeetOps — Smarter Meetings. Intelligent Booking.**
+
+Built with React, TypeScript, Supabase, PostgreSQL, and Google Gemini.
